@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тестбанк Кэмпбелла</title>
+<meta name="theme-color" content="#0b3d2f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cellipse cx='15' cy='15' rx='13' ry='11' fill='%232fbf8a'/%3E%3Ccircle cx='17' cy='13' r='4.2' fill='%230b3d2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<script>
+/* ====== НАСТРОЙКИ: адрес и публичный (anon) ключ проекта Supabase ====== */
+window.TB_CONFIG = {
+  SUPABASE_URL: "https://khytsusyfmhpqfdplpfx.supabase.co",
+  SUPABASE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtoeXRzdXN5Zm1ocHFmZHBscGZ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjAzNzksImV4cCI6MjExMTYzNjM3OX0.UMkT7_MKhNKrX_sTUDfEBjdnnpEs1SRXMa7aWmhn17g",
+  EMAIL_DOMAIN: "campbell-testbank.app"
+};
+</script>
+<style>
+/*
+VOICE: студенческий тренажёр олимпиадника — собранный, бодрый, без шума
+IDEA: лабораторный журнал / планшет для препаратов: главы как предметные стёкла
+PICTURE: сетка глав с полосками прогресса; клетка-эмблема в шапке
+COLOUR and TYPE: глубокий хвойный зелёный, мята, коралловый акцент; Unbounded + Golos Text
+LAYOUT: шапка-лента, контент до 1100px, одна колонка на телефоне
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1512);--ink:light-dark(#0f1f1a,#e4f1eb);--mute:light-dark(#5b6d66,#93aaa0);
+--card:light-dark(#f3f8f5,#13221d);--line:light-dark(#d9e6df,#22362e);
+--g:light-dark(#0e5541,#2fbf8a);--g2:light-dark(#0b3d2f,#0e2a21);--mint:light-dark(#dff3e9,#173a2e);
+--acc:#ff6b4a;--ok:light-dark(#0f8a5f,#36d399);--bad:light-dark(#d9362b,#ff7a6e);
+--okbg:light-dark(#e3f6ec,#123a2b);--badbg:light-dark(#fde8e6,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(26px,5vw,40px)}h2{font-size:22px}h3{font-size:17px}
+a{color:var(--g)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;width:100%}
+textarea{min-height:160px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--g) 45%,transparent);outline-offset:1px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--mint);color:var(--ink)}.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.btn.warn{background:var(--bad)}.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}.btn.full{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--g2);color:#e9f6f0;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded,sans-serif;font-weight:600;font-size:16px;color:#fff;text-decoration:none;white-space:nowrap}
+nav.tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav.tabs a{color:#cfe7dc;text-decoration:none;padding:8px 12px;border-radius:10px;font-size:15px;white-space:nowrap}
+nav.tabs a.on{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:700px){.logo span{display:none}nav.tabs a{padding:8px 9px;font-size:14px}}
+main{padding:24px 0 80px}
+.hero{background:var(--g2);color:#e9f6f0;margin-top:-24px;padding:26px 0 30px;margin-bottom:24px}
+.hero h1{color:#fff}.hero p{color:#b9d8ca;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:600 clamp(20px,4vw,28px)/1.1 Unbounded,sans-serif;color:#fff}
+.stat small{color:#a9cdbd;font-size:13px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ch{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s}
+.ch:hover{border-color:var(--g);transform:translateY(-2px)}
+.ch .n{font:600 13px Unbounded,sans-serif;color:var(--g)}
+.ch .t{font-weight:600;line-height:1.3;flex:1}
+.ch .m{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:9px}
+.ch.off{opacity:.55;cursor:default}.ch.off:hover{transform:none;border-color:var(--line)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.mix{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px;background:var(--mint);border:0}
+.muted{color:var(--mute)}.small{font-size:14px}
+.center{min-height:70vh;display:grid;place-items:center;padding:24px 16px}
+.auth{width:min(420px,100%)}
+.seg{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{flex:1;border:0;background:none;padding:9px 10px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--mute);min-height:40px;white-space:nowrap}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:1em}
+.okmsg{color:var(--ok);font-size:14px;margin-top:10px}
+/* модалка */
+.ov{position:fixed;inset:0;background:rgba(5,20,15,.55);display:grid;place-items:end center;z-index:50;padding:16px}
+@media(min-width:640px){.ov{place-items:center}}
+.dlg{background:var(--bg);border-radius:20px;padding:22px;width:min(480px,100%);max-height:88vh;overflow:auto}
+.opts{display:grid;gap:8px;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;padding:2px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 11px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+/* тест */
+.tbar{position:sticky;top:60px;background:var(--bg);z-index:10;padding:10px 0;border-bottom:1.5px solid var(--line);margin:-24px 0 18px}
+.tbar .row{justify-content:space-between}
+.timer{font:600 15px Unbounded,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q{max-width:760px;margin:0 auto}
+.qhead{font-size:14px;color:var(--mute);margin-bottom:8px}
+.qbody{font-size:17px;line-height:1.6}
+.qbody img,.opt img{max-width:100%;height:auto;border-radius:8px;background:#fff}
+.qbody table{border-collapse:collapse;margin:8px 0;display:block;overflow-x:auto}
+.qbody td,.qbody th{border:1px solid var(--line);padding:5px 8px}
+.qbody p{margin:0 0 .6em}
+.ctx{background:var(--card);border-left:4px solid var(--g);padding:10px 12px;border-radius:0 10px 10px 0;margin-bottom:12px;font-size:15px}
+.ctx p:last-child{margin-bottom:0}
+.optl{display:grid;gap:9px;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:16px;min-height:50px}
+.opt .L{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--card);border:1.5px solid var(--line)}
+.opt p{margin:0}
+.opt.sel{border-color:var(--g);background:var(--mint)}.opt.sel .L{background:var(--g);color:#fff;border-color:var(--g)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .L{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .L{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:18px}
+.pal button{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.pal button.a{background:var(--mint);border-color:var(--g)}.pal button.cur{outline:2px solid var(--acc)}
+.navq{display:flex;gap:10px;justify-content:space-between;margin-top:6px}
+/* результаты */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:130px;height:130px;flex:none}
+.big{font:600 clamp(34px,7vw,52px)/1 Unbounded,sans-serif}
+.rv{border-top:1.5px solid var(--line);padding:18px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}
+/* таблицы */
+table.lb{width:100%;border-collapse:collapse}
+table.lb th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:8px 6px;border-bottom:1.5px solid var(--line)}
+table.lb td{padding:11px 6px;border-bottom:1px solid var(--line)}
+table.lb .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.lb tr.me td{background:var(--mint)}
+.place{font:600 14px Unbounded,sans-serif;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card)}
+.p1{background:#f6c445;color:#3b2a00}.p2{background:#cfd8dc;color:#263238}.p3{background:#e3a06b;color:#3a1d05}
+.name small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:520px){.hide-s{display:none}}
+.sect{margin-bottom:28px}
+.list{display:grid;gap:8px}
+.li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:12px;background:var(--card);flex-wrap:wrap}
+.log{font-size:13px;color:var(--mute);max-height:200px;overflow:auto;white-space:pre-wrap;background:var(--card);border-radius:10px;padding:10px;margin-top:10px}
+.ansrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ansrow .txt{flex:1;font-size:14px}
+.lets{display:flex;gap:4px;flex:none}
+.lets button{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.lets button.on{background:var(--g);border-color:var(--g);color:#fff}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--g);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:60;font-size:15px;max-width:90vw}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+
+.mix .btn.ghost{background:var(--bg)}
+@media(max-width:600px){.rvh{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<div id="app"><div class="center"><span class="spin"></span></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+// ===== Парсер тестбанка (HTML из mammoth → вопросы) =====
+const RX_Q = /^\s*(\d{1,3})\s*[\)\.]\s*/;
+const RX_OPT = /^\s*([A-Ea-e])\s*\)\s*/;
+const RX_ANS = /^\s*(?:Ответ|Answer)\s*:\s*([A-Ea-e])\b/i;
+const RX_TOPIC = /^\s*(?:Тема|Topic)\s*:\s*(.*)$/i;
+const RX_SKILL = /^\s*(?:Навык|Skill)\s*:/i;
+const RX_HEAD = /^\s*(Вопросы с выбором ответа|Ситуационн\S* вопрос|Вопросы по рисунк|Multiple[- ]Choice|Scenario|Кэмпбелл|Campbell|Глава\s+\d+|Chapter\s+\d+)/i;
+const RX_RANGE = /вопрос\S*\s+(\d{1,3})\s*[–\-—]\s*(\d{1,3})|questions?\s+(\d{1,3})\s*[–\-—]\s*(\d{1,3})/i;
+
+function stripPrefix(el, rx) {
+  const walker = el.ownerDocument.createTreeWalker(el, 4 /* SHOW_TEXT */);
+  let n;
+  while ((n = walker.nextNode())) {
+    if (!n.nodeValue.trim()) continue;
+    n.nodeValue = n.nodeValue.replace(rx, '');
+    break;
+  }
+  return el;
+}
+
+function flatten(root) {
+  // Абзацы, таблицы, картинки; списки раскрываем в элементы li
+  const out = [];
+  for (const el of Array.from(root.children)) {
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'ol' || tag === 'ul') {
+      for (const li of Array.from(el.children)) out.push(li);
+    } else out.push(el);
+  }
+  return out;
+}
+
+function parseTestbankHtml(html, doc) {
+  const box = doc.createElement('div');
+  box.innerHTML = html;
+  const items = flatten(box);
+  const questions = [];
+  const warnings = [];
+  let cur = null;
+  let contexts = []; // {html, from, to}
+  let pending = [];  // контекст без диапазона → к следующему вопросу
+  let lastRange = null;
+
+  const inner = el => (el.tagName.toLowerCase() === 'li' ? el.innerHTML : el.outerHTML);
+  const hasImg = el => !!el.querySelector('img') || el.tagName.toLowerCase() === 'img';
+
+  for (const el of items) {
+    const text = (el.textContent || '').replace(/ /g, ' ').trim();
+    const tag = el.tagName.toLowerCase();
+    if (!text && !hasImg(el)) continue;
+
+    let m;
+    if ((m = text.match(RX_ANS))) {
+      if (cur) cur.answer = m[1].toUpperCase();
+      continue;
+    }
+    if ((m = text.match(RX_TOPIC))) {
+      if (cur) cur.topic = m[1].trim().slice(0, 120);
+      continue;
+    }
+    if (RX_SKILL.test(text)) continue;
+    if (/^h[1-6]$/.test(tag) || (RX_HEAD.test(text) && text.length < 120 && !RX_Q.test(text))) continue;
+
+    if ((m = text.match(RX_Q)) && tag !== 'table') {
+      const num = +m[1];
+      const ctx = contexts.filter(c => num >= c.from && num <= c.to).map(c => c.html);
+      const pre = pending.concat(ctx);
+      pending = [];
+      cur = { num, body: pre.join('') + stripPrefix(el, RX_Q)[tag === 'li' ? 'innerHTML' : 'outerHTML'], options: [], answer: null, topic: null };
+      if (tag === 'li') cur.body = pre.join('') + '<p>' + el.innerHTML + '</p>';
+      questions.push(cur);
+      continue;
+    }
+    if (cur && (m = text.match(RX_OPT)) && tag !== 'table') {
+      const l = m[1].toUpperCase();
+      const expected = String.fromCharCode(65 + cur.options.length);
+      if (l === expected) {
+        stripPrefix(el, RX_OPT);
+        cur.options.push({ l, h: el.innerHTML });
+        continue;
+      }
+    }
+    // Прочий текст / картинка / таблица
+    if (cur && cur.options.length === 0) {
+      cur.body += inner(el);
+    } else {
+      const r = text.match(RX_RANGE);
+      if (!cur && !r && !lastRange) continue; // вступление до первого вопроса
+      const h = tag === 'li' ? '<p>' + el.innerHTML + '</p>' : el.outerHTML;
+      if (r) {
+        const a = +(r[1] || r[3]), b = +(r[2] || r[4]);
+        contexts.push({ html: '<div class="ctx">' + h + '</div>', from: Math.min(a, b), to: Math.max(a, b) });
+        // картинки, идущие сразу за таким текстом, тоже относим к диапазону
+        pending = [];
+        lastRange = contexts[contexts.length - 1];
+      } else if (lastRange && hasImg(el) && !text) {
+        lastRange.html = lastRange.html.replace(/<\/div>$/, h + '</div>');
+      } else {
+        pending.push('<div class="ctx">' + h + '</div>');
+        lastRange = null;
+      }
+      continue;
+    }
+  }
+
+  // Проверки
+  const seen = new Set();
+  for (const q of questions) {
+    if (seen.has(q.num)) warnings.push(`Вопрос ${q.num}: номер повторяется`);
+    seen.add(q.num);
+    if (q.options.length < 2) warnings.push(`Вопрос ${q.num}: найдено вариантов — ${q.options.length}`);
+    if (q.answer && !q.options.some(o => o.l === q.answer)) warnings.push(`Вопрос ${q.num}: ответ ${q.answer} не среди вариантов`);
+  }
+  const unique = [];
+  const byNum = new Map();
+  for (const q of questions) if (!byNum.has(q.num)) { byNum.set(q.num, q); unique.push(q); }
+  return { questions: unique.filter(q => q.options.length >= 2), skipped: unique.filter(q => q.options.length < 2).length, warnings };
+}
+
+// Ключ ответов из вставленного текста (английский оригинал или список «1 B»)
+function parseAnswerKey(text) {
+  const map = {};
+  let cur = null, found = 0;
+  for (const line of text.split(/\r?\n/)) {
+    const q = line.match(/^\s*(\d{1,3})\s*[\)\.]\s+\S/);
+    if (q) cur = +q[1];
+    const a = line.match(/(?:Answer|Ответ)\s*:\s*([A-Ea-e])\b/i);
+    if (a && cur != null) { map[cur] = a[1].toUpperCase(); found++; }
+  }
+  if (found) return map;
+  const rx = /(\d{1,3})\s*[\)\.:\-–—]?\s*([A-Ea-e])(?![A-Za-zА-Яа-я])/g;
+  let m;
+  while ((m = rx.exec(text))) map[+m[1]] = m[2].toUpperCase();
+  return map;
+}
+
+if (typeof module !== 'undefined') module.exports = { parseTestbankHtml, parseAnswerKey };
+</script>
+<script>
+{
+// ================== Настройки ==================
+const CFG = window.TB_CONFIG || {};
+const DOMAIN = CFG.EMAIL_DOMAIN || 'campbell-testbank.app';
+const app = document.getElementById('app');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clean = h => window.DOMPurify ? DOMPurify.sanitize(h || '', { ALLOWED_URI_REGEXP: /^(https?:|data:image\/)/i }) : esc(h);
+const plain = h => { const d = document.createElement('div'); d.innerHTML = clean(h); return d.textContent.trim(); };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmtTime = s => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(r).padStart(2, '0')}` : `${m}:${String(r).padStart(2, '0')}`; };
+const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2800); }
+function dialog(html, onMount) {
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(ov);
+  const close = () => ov.remove();
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  onMount && onMount(ov.firstElementChild, close);
+  return close;
+}
+function confirmBox(text, okText = 'Да', danger = false) {
+  return new Promise(res => dialog(`<h3>${esc(text)}</h3><div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn ghost" data-n>Отмена</button><button class="btn ${danger ? 'warn' : ''}" data-y>${esc(okText)}</button></div>`,
+    (d, close) => { d.querySelector('[data-n]').onclick = () => { close(); res(false); }; d.querySelector('[data-y]').onclick = () => { close(); res(true); }; }));
+}
+
+if (!CFG.SUPABASE_URL || !CFG.SUPABASE_KEY || CFG.SUPABASE_URL.includes('__')) {
+  app.innerHTML = `<div class="center"><div class="card auth"><h2>Сайт ещё не настроен</h2><p class="muted">В начале файла index.html нужно вписать адрес и ключ проекта Supabase (SUPABASE_URL и SUPABASE_KEY).</p></div></div>`;
+  throw new Error('not configured');
+}
+const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+
+let me = null;            // профиль
+let chapters = [];        // [{id,title,note}]
+let cstats = {};          // id → {questions, with_answers}
+let cprog = {};           // id → {mastered, answered, correct}
+let timerId = null;
+
+async function rpc(name, args) { const { data, error } = await sb.rpc(name, args); if (error) throw error; return data; }
+async function loadQuestionsByIds(ids) {
+  const out = [];
+  for (let i = 0; i < ids.length; i += 150) {
+    const { data, error } = await sb.from('questions').select('id,chapter_id,num,body,options').in('id', ids.slice(i, i + 150));
+    if (error) throw error; out.push(...data);
+  }
+  return out;
+}
+async function loadChapters() {
+  const [{ data, error }, st, pr] = await Promise.all([
+    sb.from('chapters').select('id,title,note').order('id'), rpc('chapter_stats'), rpc('my_chapter_progress')]);
+  if (error) throw error;
+  chapters = data; cstats = {}; cprog = {};
+  for (const s of st) cstats[s.chapter_id] = s;
+  for (const p of pr) cprog[p.chapter_id] = p;
+}
+const chTitle = id => { const c = chapters.find(c => c.id === id); return c ? `Гл. ${c.id}. ${c.title}` : `Гл. ${id}`; };
+
+// ================== Каркас ==================
+function shell(active, inner) {
+  const tabs = [['home', 'Главы'], ['rating', 'Рейтинг'], ['profile', 'Профиль']];
+  if (me?.is_admin) tabs.push(['admin', 'Админ']);
+  app.innerHTML = `<header class="top"><div class="wrap">
+    <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><ellipse cx="15" cy="15" rx="13" ry="11" fill="#2fbf8a"/><ellipse cx="15" cy="15" rx="13" ry="11" fill="none" stroke="#bff0db" stroke-width="1.5"/><circle cx="17" cy="13" r="4.2" fill="#0b3d2f"/><circle cx="18" cy="12" r="1.4" fill="#ff6b4a"/><path d="M6 19c3-2 5 1 8-1" stroke="#0b3d2f" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Тестбанк Кэмпбелла</span></a>
+    <nav class="tabs">${tabs.map(([k, t]) => `<a href="#${k}" class="${k === active ? 'on' : ''}">${t}</a>`).join('')}</nav>
+  </div></header><main><div class="wrap" id="view">${inner}</div></main>`;
+  return $('#view');
+}
+const loading = () => `<div class="empty"><span class="spin"></span></div>`;
+function fail(view, e) { console.error(e); view.innerHTML = `<div class="empty">Ошибка: ${esc(e.message || e)}<br><br><button class="btn sec" onclick="location.reload()">Обновить</button></div>`; }
+
+// ================== Вход / регистрация ==================
+function authView(mode = 'login') {
+  clearInterval(timerId);
+  app.innerHTML = `<div class="center"><div class="auth">
+    <div style="text-align:center;margin-bottom:18px"><svg width="64" height="64" viewBox="0 0 30 30" aria-hidden="true"><ellipse cx="15" cy="15" rx="13" ry="11" fill="#2fbf8a"/><circle cx="17" cy="13" r="4.2" fill="#0b3d2f"/><circle cx="18" cy="12" r="1.4" fill="#ff6b4a"/><path d="M6 19c3-2 5 1 8-1" stroke="#0b3d2f" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+    <h1>Тестбанк Кэмпбелла</h1><p class="muted">Тесты по главам, рейтинг группы и работа над ошибками</p></div>
+    <div class="card"><div class="seg" role="tablist"><button data-m="login" class="${mode === 'login' ? 'on' : ''}">Вход</button><button data-m="reg" class="${mode === 'reg' ? 'on' : ''}">Регистрация</button></div>
+    <form id="af" autocomplete="on">
+      <label for="u">Логин</label><input id="u" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="латиница, цифры, _" required>
+      ${mode === 'reg' ? `<label for="dn">Имя в рейтинге</label><input id="dn" maxlength="40" placeholder="Например, Алдияр А." required>` : ''}
+      <label for="p">Пароль</label><input id="p" type="password" autocomplete="${mode === 'reg' ? 'new-password' : 'current-password'}" minlength="6" required>
+      ${mode === 'reg' ? `<label for="ic">Код приглашения</label><input id="ic" autocapitalize="none" required placeholder="спроси у админа группы">` : ''}
+      <button class="btn full" style="margin-top:18px" id="go">${mode === 'reg' ? 'Создать аккаунт' : 'Войти'}</button>
+      <div class="err" id="er"></div></form></div></div></div>`;
+  $$('[data-m]').forEach(b => b.onclick = () => authView(b.dataset.m));
+  $('#af').onsubmit = async e => {
+    e.preventDefault();
+    const er = $('#er'); er.textContent = '';
+    const u = $('#u').value.trim().toLowerCase(), p = $('#p').value;
+    if (!/^[a-z0-9_]{3,20}$/.test(u)) { er.textContent = 'Логин: 3–20 символов, латинские буквы, цифры или _'; return; }
+    if (p.length < 6) { er.textContent = 'Пароль — минимум 6 символов'; return; }
+    const btn = $('#go'); btn.disabled = true;
+    try {
+      if (mode === 'reg') {
+        const dn = $('#dn').value.trim(), ic = $('#ic').value.trim();
+        if (!(await rpc('username_available', { p_username: u }))) throw new Error('Этот логин уже занят');
+        const { data, error } = await sb.auth.signUp({ email: `${u}@${DOMAIN}`, password: p, options: { data: { username: u, display_name: dn, invite: ic } } });
+        if (error) {
+          if (/database error|INVALID_INVITE/i.test(error.message)) throw new Error('Неверный код приглашения');
+          if (/already/i.test(error.message)) throw new Error('Этот логин уже занят');
+          throw error;
+        }
+        if (!data.session) throw new Error('Аккаунт создан, но вход не выполнен: в Supabase нужно выключить «Confirm email».');
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email: `${u}@${DOMAIN}`, password: p });
+        if (error) throw new Error(/invalid/i.test(error.message) ? 'Неверный логин или пароль' : error.message);
+      }
+      await boot();
+    } catch (err) { er.textContent = err.message; btn.disabled = false; }
+  };
+}
+
+// ================== Главная: главы ==================
+async function homeView() {
+  const view = shell('home', loading());
+  try {
+    await loadChapters();
+    const lb = await rpc('leaderboard', { p_days: null, p_chapter: null });
+    const mine = lb.find(r => r.user_id === me.id);
+    const place = mine ? lb.indexOf(mine) + 1 : '—';
+    const totalQ = Object.values(cstats).reduce((s, c) => s + Number(c.with_answers), 0);
+    const mastered = Object.values(cprog).reduce((s, c) => s + Number(c.mastered), 0);
+    const answered = Object.values(cprog).reduce((s, c) => s + Number(c.answered), 0);
+    const correct = Object.values(cprog).reduce((s, c) => s + Number(c.correct), 0);
+    const hero = `<section class="hero"><div class="wrap"><h1>Привет, ${esc(me.display_name)}!</h1>
+      <p>Выбери главу и реши тест. Очки рейтинга — вопросы, решённые верно хотя бы раз.</p>
+      <div class="stats"><div class="stat"><b>${mastered}</b><small>освоено из ${totalQ}</small></div>
+      <div class="stat"><b>${answered ? Math.round(100 * correct / answered) : 0}%</b><small>точность</small></div>
+      <div class="stat"><b>${place}</b><small>место в рейтинге</small></div>
+      <div class="stat"><b>${mine ? mine.tests : 0}</b><small>${plural(mine ? Number(mine.tests) : 0, 'тест', 'теста', 'тестов')} решено</small></div></div></div></section>`;
+    if (!chapters.length) {
+      view.innerHTML = `<div class="empty">Глав пока нет. ${me.is_admin ? 'Загрузи их во вкладке «Админ».' : 'Админ скоро их добавит.'}</div>`;
+      view.parentElement.insertAdjacentHTML('beforebegin', hero); return;
+    }
+    view.innerHTML = `<div class="card mix"><div><h3 style="margin:0">Микс по главам</h3><div class="small muted">Случайные вопросы из нескольких глав — как на олимпиаде</div></div><div class="row"><button class="btn ghost" id="mist">Мои ошибки</button><button class="btn" id="mix">Собрать микс</button></div></div>
+      <div class="grid">${chapters.map(c => {
+        const s = cstats[c.id] || { questions: 0, with_answers: 0 }, p = cprog[c.id] || { mastered: 0 };
+        const avail = Number(s.with_answers), pct = avail ? Math.min(100, Math.round(100 * p.mastered / avail)) : 0;
+        return `<button class="ch ${avail ? '' : 'off'}" data-c="${c.id}" ${avail ? '' : 'aria-disabled="true"'}>
+          <span class="n">Глава ${c.id}${c.note ? ' · ' + esc(c.note) : ''}</span><span class="t">${esc(c.title)}</span>
+          <span class="bar"><i style="width:${pct}%"></i></span>
+          <span class="m"><span>${avail ? `освоено ${p.mastered} из ${avail}` : 'ответы ещё не добавлены'}</span><span>${s.questions} вопр.</span></span></button>`;
+      }).join('')}</div>`;
+    view.parentElement.insertAdjacentHTML('beforebegin', hero);
+    $$('.ch', view).forEach(b => b.onclick = () => { const c = +b.dataset.c; if (Number(cstats[c]?.with_answers)) chapterDialog(c); });
+    $('#mix').onclick = mixDialog;
+    $('#mist').onclick = () => startTest({ mode: 'mistakes', chapterIds: chapters.map(c => c.id), count: 30, title: 'Работа над ошибками' });
+  } catch (e) { fail(view, e); }
+}
+
+function chapterDialog(id) {
+  const s = cstats[id], n = Number(s.with_answers);
+  const sizes = [10, 20, 40].filter(x => x < n);
+  dialog(`<div class="small muted">Глава ${id}</div><h2>${esc(chapters.find(c => c.id === id).title)}</h2>
+    <p class="muted small">Вопросов с ответами: ${n}${Number(s.questions) > n ? ` (ещё ${s.questions - n} без ключа)` : ''}</p>
+    <div class="opts"><button class="btn" data-k="full">Весь тест — ${n} ${plural(n, 'вопрос', 'вопроса', 'вопросов')}</button>
+    ${sizes.map(x => `<button class="btn sec" data-k="${x}">${x} случайных</button>`).join('')}
+    <button class="btn ghost" data-k="mist">Только мои ошибки в этой главе</button></div>`, (d, close) => {
+    $$('[data-k]', d).forEach(b => b.onclick = () => {
+      close(); const k = b.dataset.k;
+      if (k === 'full') startTest({ mode: 'chapter', chapterIds: [id], count: 0, title: chTitle(id) });
+      else if (k === 'mist') startTest({ mode: 'mistakes', chapterIds: [id], count: 0, title: `Ошибки · ${chTitle(id)}` });
+      else startTest({ mode: 'random', chapterIds: [id], count: +k, title: `${chTitle(id)} · ${k} случайных` });
+    });
+  });
+}
+
+function mixDialog() {
+  const avail = chapters.filter(c => Number(cstats[c.id]?.with_answers));
+  const sel = new Set();
+  dialog(`<h2>Микс</h2><p class="muted small">Отметь главы (или ничего — тогда из всех)</p>
+    <div class="chips">${avail.map(c => `<button class="chip" data-c="${c.id}" title="${esc(c.title)}">${c.id}</button>`).join('')}</div>
+    <label for="mc">Сколько вопросов</label><select id="mc"><option>20</option><option selected>30</option><option>50</option><option>60</option><option>100</option></select>
+    <button class="btn full" style="margin-top:16px" id="mg">Начать</button>`, (d, close) => {
+    $$('.chip', d).forEach(b => b.onclick = () => { const c = +b.dataset.c; sel.has(c) ? sel.delete(c) : sel.add(c); b.classList.toggle('on'); });
+    $('#mg', d).onclick = () => { close(); const ids = sel.size ? [...sel] : avail.map(c => c.id); startTest({ mode: 'mix', chapterIds: ids, count: +$('#mc', d).value, title: sel.size ? `Микс: гл. ${[...sel].sort((a, b) => a - b).join(', ')}` : 'Микс по всем главам' }); };
+  });
+}
+
+// ================== Тест ==================
+const testKey = () => 'tb_test_' + me.id;
+async function startTest({ mode, chapterIds, count, title }) {
+  const view = shell('home', loading());
+  try {
+    let ids = await rpc('answerable_questions', { p_chapters: chapterIds });
+    if (mode === 'mistakes') {
+      const wrong = new Set((await rpc('my_mistakes', { p_chapter: chapterIds.length === 1 ? chapterIds[0] : null })).map(Number));
+      ids = ids.filter(i => wrong.has(Number(i)));
+      if (!ids.length) { view.innerHTML = `<div class="empty"><h2>Ошибок нет 🎉</h2><p>Все вопросы, на которые ты отвечал, сейчас решены верно.</p><a class="btn" href="#home">К главам</a></div>`; return; }
+    }
+    if (!ids.length) throw new Error('Нет вопросов с ответами');
+    if (mode !== 'chapter') { shuffle(ids); if (count) ids = ids.slice(0, count); }
+    let qs = await loadQuestionsByIds(ids);
+    if (mode === 'chapter') qs.sort((a, b) => a.num - b.num);
+    else { const pos = new Map(ids.map((id, i) => [Number(id), i])); qs.sort((a, b) => pos.get(a.id) - pos.get(b.id)); }
+    const t = { mode, title, chapterId: chapterIds.length === 1 ? chapterIds[0] : null, qs, answers: {}, idx: 0, started: Date.now() };
+    store.set(testKey(), t);
+    if (location.hash === '#test') testView(); else location.hash = '#test';
+  } catch (e) { fail(view, e); }
+}
+
+function testView() {
+  const t = store.get(testKey());
+  if (!t) { location.hash = '#home'; return; }
+  const view = shell('home', '');
+  const save = () => store.set(testKey(), t);
+  const render = () => {
+    const q = t.qs[t.idx], done = Object.keys(t.answers).length;
+    view.innerHTML = `<div class="tbar"><div class="row"><div class="grow"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</div><div class="small muted">отвечено ${done} из ${t.qs.length}</div></div>
+      <span class="timer" id="tm">${fmtTime((Date.now() - t.started) / 1000)}</span><button class="btn sm" id="fin">Завершить</button></div>
+      <div class="bar" style="margin-top:8px"><i style="width:${100 * done / t.qs.length}%"></i></div></div>
+      <div class="q"><div class="qhead">Вопрос ${t.idx + 1} из ${t.qs.length} · гл. ${q.chapter_id}, № ${q.num}</div>
+      <div class="qbody">${clean(q.body)}</div>
+      <div class="optl">${q.options.map(o => `<button class="opt ${t.answers[q.id] === o.l ? 'sel' : ''}" data-l="${o.l}"><span class="L">${o.l}</span><span>${clean(o.h)}</span></button>`).join('')}</div>
+      <div class="navq"><button class="btn ghost" id="pv" ${t.idx ? '' : 'disabled'}>← Назад</button>${t.idx < t.qs.length - 1 ? `<button class="btn" id="nx">Далее →</button>` : `<button class="btn" id="fin2">Завершить тест</button>`}</div>
+      <div class="pal">${t.qs.map((x, i) => `<button class="${t.answers[x.id] ? 'a' : ''} ${i === t.idx ? 'cur' : ''}" data-i="${i}" aria-label="Вопрос ${i + 1}">${i + 1}</button>`).join('')}</div>
+      <p class="small muted" style="margin-top:16px">Прогресс сохраняется — можно закрыть страницу и вернуться. <button class="btn sm ghost" id="ab">Бросить тест</button></p></div>`;
+    $$('.opt', view).forEach(b => b.onclick = () => {
+      t.answers[q.id] = b.dataset.l; save();
+      if (t.idx < t.qs.length - 1) setTimeout(() => { t.idx++; save(); render(); scrollTo(0, 0); }, 180); else render();
+    });
+    const go = i => { t.idx = i; save(); render(); scrollTo(0, 0); };
+    $('#pv', view).onclick = () => t.idx && go(t.idx - 1);
+    $('#nx', view) && ($('#nx', view).onclick = () => go(t.idx + 1));
+    $$('.pal button', view).forEach(b => b.onclick = () => go(+b.dataset.i));
+    $('#fin', view).onclick = finish; $('#fin2', view) && ($('#fin2', view).onclick = finish);
+    $('#ab', view).onclick = async () => { if (await confirmBox('Бросить тест? Ответы не сохранятся.', 'Бросить', true)) { store.del(testKey()); location.hash = '#home'; } };
+  };
+  const finish = async () => {
+    const left = t.qs.length - Object.keys(t.answers).length;
+    if (left && !(await confirmBox(`Без ответа: ${left} ${plural(left, 'вопрос', 'вопроса', 'вопросов')}. Они засчитаются как ошибки. Завершить?`, 'Завершить'))) return;
+    const payload = {}; for (const q of t.qs) payload[q.id] = t.answers[q.id] || '';
+    view.innerHTML = loading();
+    try {
+      const dur = Math.round((Date.now() - t.started) / 1000);
+      const res = await rpc('submit_attempt', { p_chapter_id: t.chapterId, p_mode: t.mode, p_answers: payload, p_duration: dur });
+      store.del(testKey()); clearInterval(timerId);
+      resultView({ title: t.title, qs: t.qs, chosen: t.answers, key: res.key, correct: res.correct, total: res.total, dur, chapterId: t.chapterId });
+    } catch (e) { toast('Не удалось отправить: ' + e.message); render(); }
+  };
+  render();
+  clearInterval(timerId);
+  timerId = setInterval(() => { const el = $('#tm'); if (el) el.textContent = fmtTime((Date.now() - t.started) / 1000); else clearInterval(timerId); }, 1000);
+}
+
+function resultView({ title, qs, chosen, key, correct, total, dur, chapterId, past }) {
+  const view = shell(past ? 'profile' : 'home', '');
+  const pct = total ? Math.round(100 * correct / total) : 0;
+  const R = 52, C = 2 * Math.PI * R;
+  const msg = pct >= 90 ? 'Отлично! Почти идеально.' : pct >= 75 ? 'Хороший результат.' : pct >= 50 ? 'Неплохо, но есть что повторить.' : 'Стоит перечитать главу и пройти ошибки.';
+  const wrongIds = qs.filter(q => chosen[q.id] !== key[q.id]).map(q => q.id);
+  let onlyWrong = false;
+  const draw = () => {
+    view.innerHTML = `<div class="card score"><svg class="ring" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="${R}" fill="none" stroke="var(--line)" stroke-width="13"/><circle cx="65" cy="65" r="${R}" fill="none" stroke="${pct >= 75 ? 'var(--ok)' : pct >= 50 ? 'var(--acc)' : 'var(--bad)'}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${C * pct / 100} ${C}" transform="rotate(-90 65 65)"/><text x="65" y="73" text-anchor="middle" font-family="Unbounded" font-size="26" font-weight="600" fill="currentColor">${pct}%</text></svg>
+      <div class="grow"><div class="small muted">${esc(title)}</div><div class="big">${correct} / ${total}</div><div>${msg}</div><div class="small muted">Время: ${fmtTime(dur || 0)}</div>
+      <div class="row" style="margin-top:12px">${wrongIds.length ? `<button class="btn" id="rw">Перерешать ошибки (${wrongIds.length})</button>` : ''}<a class="btn sec" href="#home">К главам</a></div></div></div>
+      <div class="row rvh" style="margin:22px 0 4px;justify-content:space-between"><h2 style="margin:0">Разбор</h2><div class="seg"><button data-f="0" class="${onlyWrong ? '' : 'on'}">Все</button><button data-f="1" class="${onlyWrong ? 'on' : ''}">Ошибки</button></div></div>
+      ${qs.filter(q => !onlyWrong || chosen[q.id] !== key[q.id]).map(q => {
+        const ok = chosen[q.id] === key[q.id], i = qs.indexOf(q);
+        return `<div class="rv"><div class="qhead">${i + 1}. гл. ${q.chapter_id}, № ${q.num} <span class="tag ${ok ? 'ok' : 'bad'}">${ok ? 'верно' : chosen[q.id] ? 'ошибка' : 'нет ответа'}</span></div>
+        <div class="qbody">${clean(q.body)}</div><div class="optl">${q.options.map(o => `<button class="opt ${o.l === key[q.id] ? 'ok' : o.l === chosen[q.id] ? 'bad' : ''}" disabled><span class="L">${o.l}</span><span>${clean(o.h)}</span></button>`).join('')}</div></div>`;
+      }).join('')}`;
+    $$('[data-f]', view).forEach(b => b.onclick = () => { onlyWrong = b.dataset.f === '1'; draw(); });
+    const rw = $('#rw', view);
+    if (rw) rw.onclick = () => {
+      const sub = qs.filter(q => wrongIds.includes(q.id));
+      store.set(testKey(), { mode: 'mistakes', title: 'Перерешивание: ' + title, chapterId: chapterId ?? null, qs: shuffle(sub.slice()), answers: {}, idx: 0, started: Date.now() });
+      if (location.hash === '#test') testView(); else location.hash = '#test';
+    };
+  };
+  draw(); scrollTo(0, 0);
+}
+
+// ================== Рейтинг ==================
+async function ratingView() {
+  const view = shell('rating', loading());
+  let days = null, ch = null;
+  try { if (!chapters.length) await loadChapters(); } catch (e) { return fail(view, e); }
+  const draw = async () => {
+    view.innerHTML = `<h1>Рейтинг группы</h1><p class="muted">Очки — сколько разных вопросов решено верно хотя бы раз. Повторять один тест ради очков бесполезно — нужно осваивать новые вопросы.</p>
+      <div class="row" style="margin:16px 0"><div class="seg"><button data-d="" class="${days == null ? 'on' : ''}">Всё время</button><button data-d="7" class="${days == 7 ? 'on' : ''}">7 дней</button><button data-d="30" class="${days == 30 ? 'on' : ''}">30 дней</button></div>
+      <select id="lc" style="width:auto;flex:1;min-width:180px"><option value="">Все главы</option>${chapters.map(c => `<option value="${c.id}" ${ch === c.id ? 'selected' : ''}>Гл. ${c.id}. ${esc(c.title)}</option>`).join('')}</select></div><div id="lbt">${loading()}</div>`;
+    $$('[data-d]', view).forEach(b => b.onclick = () => { days = b.dataset.d ? +b.dataset.d : null; draw(); });
+    $('#lc', view).onchange = e => { ch = e.target.value ? +e.target.value : null; draw(); };
+    try {
+      const rows = await rpc('leaderboard', { p_days: days, p_chapter: ch });
+      $('#lbt', view).innerHTML = rows.length ? `<table class="lb"><thead><tr><th>#</th><th>Участник</th><th class="num">Освоено</th><th class="num">Точность</th><th class="num hide-s">Тестов</th></tr></thead><tbody>
+        ${rows.map((r, i) => `<tr class="${r.user_id === me.id ? 'me' : ''}"><td><span class="place ${i < 3 ? 'p' + (i + 1) : ''}">${i + 1}</span></td><td class="name">${esc(r.display_name)}<small>@${esc(r.username)}</small></td>
+        <td class="num"><b>${r.mastered}</b></td><td class="num">${r.accuracy ?? 0}%</td><td class="num hide-s">${r.tests}</td></tr>`).join('')}</tbody></table>`
+        : `<div class="empty">За этот период ещё никто не решал тесты.</div>`;
+    } catch (e) { fail($('#lbt', view), e); }
+  };
+  draw();
+}
+
+// ================== Профиль ==================
+async function profileView() {
+  const view = shell('profile', loading());
+  try {
+    await loadChapters();
+    const { data: atts, error } = await sb.from('attempts').select('*').eq('user_id', me.id).order('created_at', { ascending: false }).limit(60);
+    if (error) throw error;
+    const done = chapters.filter(c => cprog[c.id]);
+    view.innerHTML = `<h1>${esc(me.display_name)}</h1><p class="muted">@${esc(me.username)}${me.is_admin ? ' · админ' : ''}</p>
+      <div class="sect card"><label for="nm" style="margin-top:0">Имя в рейтинге</label><div class="row"><input id="nm" class="grow" maxlength="40" value="${esc(me.display_name)}" style="width:auto"><button class="btn" id="sv">Сохранить</button></div>
+      <label for="np">Новый пароль</label><div class="row"><input id="np" type="password" class="grow" minlength="6" autocomplete="new-password" style="width:auto"><button class="btn sec" id="pw">Сменить</button></div></div>
+      <div class="sect"><h2>Прогресс по главам</h2>${done.length ? `<div class="list">${done.map(c => {
+        const p = cprog[c.id], n = Number(cstats[c.id]?.with_answers || 0), pct = n ? Math.round(100 * p.mastered / n) : 0;
+        return `<div class="li"><div class="grow"><b>Гл. ${c.id}.</b> ${esc(c.title)}<div class="bar" style="margin-top:7px"><i style="width:${pct}%"></i></div></div><div class="small muted" style="text-align:right">${p.mastered}/${n}<br>точность ${Math.round(100 * p.correct / p.answered)}%</div></div>`;
+      }).join('')}</div>` : `<p class="muted">Пока пусто — реши первый тест.</p>`}</div>
+      <div class="sect"><h2>История тестов</h2>${atts.length ? `<div class="list">${atts.map(a => `<button class="li" style="border:0;cursor:pointer;text-align:left" data-a="${a.id}"><div class="grow"><b>${a.chapter_id ? 'Гл. ' + a.chapter_id : a.mode === 'mistakes' ? 'Ошибки' : 'Микс'}</b> <span class="small muted">${new Date(a.created_at).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></div><span><b>${a.correct}/${a.total}</b> <span class="small muted">${Math.round(100 * a.correct / a.total)}%</span></span></button>`).join('')}</div>` : `<p class="muted">Ещё нет попыток.</p>`}</div>
+      <button class="btn ghost" id="lo">Выйти из аккаунта</button>`;
+    $('#sv', view).onclick = async () => {
+      const v = $('#nm', view).value.trim(); if (!v) return;
+      const { error } = await sb.from('profiles').update({ display_name: v }).eq('id', me.id);
+      if (error) return toast(error.message); me.display_name = v; toast('Сохранено');
+    };
+    $('#pw', view).onclick = async () => {
+      const v = $('#np', view).value; if (v.length < 6) return toast('Минимум 6 символов');
+      const { error } = await sb.auth.updateUser({ password: v }); toast(error ? error.message : 'Пароль изменён'); $('#np', view).value = '';
+    };
+    $('#lo', view).onclick = async () => { await sb.auth.signOut(); me = null; authView(); };
+    $$('[data-a]', view).forEach(b => b.onclick = async () => {
+      const a = atts.find(x => x.id === +b.dataset.a);
+      view.innerHTML = loading();
+      try {
+        const rv = await rpc('attempt_review', { p_attempt: a.id });
+        const qs = await loadQuestionsByIds(rv.map(r => r.question_id));
+        const pos = new Map(rv.map((r, i) => [Number(r.question_id), i])); qs.sort((x, y) => pos.get(x.id) - pos.get(y.id));
+        const chosen = {}, key = {}; for (const r of rv) { chosen[r.question_id] = r.chosen; key[r.question_id] = r.answer; }
+        resultView({ title: (a.chapter_id ? chTitle(a.chapter_id) : 'Микс') + ' · ' + new Date(a.created_at).toLocaleDateString('ru-RU'), qs, chosen, key, correct: a.correct, total: a.total, dur: a.duration_sec, chapterId: a.chapter_id, past: true });
+      } catch (e) { fail(view, e); }
+    });
+  } catch (e) { fail(view, e); }
+}
+
+// ================== Админ ==================
+function loadScript(src) { return new Promise((ok, no) => { if ([...document.scripts].some(s => s.src === src)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Не загрузилась библиотека ' + src)); document.head.appendChild(s); }); }
+async function sha1(buf) {
+  if (window.crypto?.subtle) { const h = await crypto.subtle.digest('SHA-1', buf); return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+  const a = new Uint8Array(buf); let h1 = 0x811c9dc5, h2 = 0x01000193; // запасной хеш (FNV)
+  for (let i = 0; i < a.length; i++) { h1 = Math.imul(h1 ^ a[i], 16777619); h2 = Math.imul(h2 ^ a[i], 2246822507); }
+  return (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16) + a.length.toString(16);
+}
+
+async function adminView() {
+  if (!me.is_admin) { location.hash = '#home'; return; }
+  const view = shell('admin', loading());
+  try { await loadChapters(); } catch (e) { return fail(view, e); }
+  const { data: inv } = await sb.from('app_settings').select('value').eq('key', 'invite_code').maybeSingle();
+  const chOpts = chapters.map(c => `<option value="${c.id}">Гл. ${c.id}. ${esc(c.title)}</option>`).join('');
+  view.innerHTML = `<h1>Админка</h1>
+  <div class="sect card"><h2>1. Загрузка глав (.docx)</h2><p class="muted small">Выбери один или несколько файлов тестбанка, например «28 Протисты.docx». Номер и название главы берутся из имени файла. Если в файле есть строки «Ответ: B», ответы подтянутся сами. Повторная загрузка главы обновит вопросы.</p>
+    <input type="file" id="fi" accept=".docx" multiple><div id="imp"></div></div>
+  <div class="sect card"><h2>2. Ключ ответов из текста</h2><p class="muted small">Вставь текст английского оригинала тестбанка (с строками «Answer: B») или просто список вида «1 B, 2 C, 3 A».</p>
+    <label for="kc">Глава</label><select id="kc">${chOpts}</select><label for="kt">Текст</label><textarea id="kt" placeholder="1) All protists are&#10;A) unicellular.&#10;…&#10;Answer: B"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn sec" id="kp">Распознать</button><button class="btn" id="ks" disabled>Сохранить ответы</button></div><div id="kr" class="small" style="margin-top:8px"></div></div>
+  <div class="sect card"><h2>3. Ответы вручную и главы</h2><label for="mc">Глава</label><div class="row"><select id="mc" class="grow" style="width:auto">${chOpts}</select><button class="btn sm warn" id="cdel">Удалить главу</button></div><div id="ml"></div></div>
+  <div class="sect card"><h2>4. Код приглашения</h2><p class="muted small">Без него зарегистрироваться нельзя. Поменяй, если код утёк.</p><div class="row"><input id="inv" class="grow" style="width:auto" value="${esc(inv?.value || '')}"><button class="btn" id="invs">Сохранить</button></div></div>
+  <div class="sect card"><h2>5. Участники</h2><div id="ul">${loading()}</div></div>`;
+
+  // --- импорт docx ---
+  let parsed = [];
+  $('#fi', view).onchange = async e => {
+    const files = [...e.target.files]; if (!files.length) return;
+    const box = $('#imp', view); box.innerHTML = `<div class="log" id="lg"></div>`; const log = m => { $('#lg', view).textContent += m + '\n'; $('#lg', view).scrollTop = 1e9; };
+    try { await loadScript('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js'); } catch (err) { log(err.message); return; }
+    parsed = [];
+    for (const f of files) {
+      const nm = f.name.replace(/\.docx$/i, '').trim();
+      const m = nm.match(/^(\d{1,3})\s*[.\-–]?\s*(.+?)(?:\s*\(с ответами\))?$/i);
+      if (!m) { log(`⚠ ${f.name}: не понял номер главы (имя должно начинаться с номера)`); continue; }
+      const num = +m[1], title = m[2].trim();
+      log(`Гл. ${num}: читаю файл…`);
+      let imgs = 0, badImgs = 0;
+      try {
+        const buf = await f.arrayBuffer();
+        const res = await mammoth.convertToHtml({ arrayBuffer: buf }, {
+          convertImage: mammoth.images.imgElement(async img => {
+            const b = await img.read(); const type = img.contentType || 'image/png';
+            if (!/png|jpe?g|gif|svg|webp|bmp/i.test(type)) badImgs++;
+            const ext = (type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace(/[^a-z0-9]/gi, '');
+            const path = `ch${num}/${await sha1(b)}.${ext}`;
+            const { error } = await sb.storage.from('qimg').upload(path, new Blob([b], { type }), { upsert: true, contentType: type });
+            if (error && !/exists/i.test(error.message)) throw error;
+            imgs++; return { src: sb.storage.from('qimg').getPublicUrl(path).data.publicUrl };
+          })
+        });
+        const imgErr = res.messages.filter(x => x.type === 'error');
+        if (imgErr.length) log(`⚠ Гл. ${num}: ${imgErr.length} ${plural(imgErr.length, 'ошибка', 'ошибки', 'ошибок')} при чтении: ${String(imgErr[0].message).slice(0, 150)}`);
+        const out = parseTestbankHtml(res.value, document);
+        const withAns = out.questions.filter(q => q.answer).length;
+        parsed.push({ num, title, ...out });
+        log(`Гл. ${num}: вопросов ${out.questions.length}, с ответами ${withAns}, картинок ${imgs}${badImgs ? ` (⚠ ${badImgs} в формате, который браузер не покажет)` : ''}${out.skipped ? `, пропущено ${out.skipped}` : ''}${out.warnings.length ? `, замечаний ${out.warnings.length}` : ''}`);
+      } catch (err) { log(`⚠ Гл. ${num}: ${err.message}`); }
+    }
+    if (!parsed.length) return;
+    box.insertAdjacentHTML('beforeend', `<div class="list" style="margin-top:12px">${parsed.map((p, i) => `<div class="li"><div class="grow"><label style="margin:0 0 4px">Гл. ${p.num} — название</label><input data-t="${i}" value="${esc(p.title)}">
+      ${p.warnings.length ? `<details class="small muted" style="margin-top:6px"><summary>Замечания (${p.warnings.length})</summary>${p.warnings.map(esc).join('<br>')}</details>` : ''}</div>
+      <div class="small" style="text-align:right">${p.questions.length} вопр.<br>${p.questions.filter(q => q.answer).length} с ответами</div></div>`).join('')}</div>
+      <button class="btn full" id="impS" style="margin-top:12px">Сохранить ${parsed.length} ${plural(parsed.length, 'главу', 'главы', 'глав')}</button>`);
+    $('#impS', view).onclick = async ev => {
+      ev.target.disabled = true;
+      for (const [i, p] of parsed.entries()) {
+        try { await saveChapter(p.num, $(`[data-t="${i}"]`, view).value.trim() || p.title, p.questions); log(`✓ Гл. ${p.num} сохранена`); }
+        catch (err) { log(`⚠ Гл. ${p.num}: ${err.message}`); }
+      }
+      toast('Готово'); setTimeout(adminView, 1200);
+    };
+  };
+
+  // --- ключ ответов ---
+  let keyMap = null;
+  $('#kp', view).onclick = async () => {
+    const ch = +$('#kc', view).value; keyMap = parseAnswerKey($('#kt', view).value);
+    const { data } = await sb.from('questions').select('num').eq('chapter_id', ch);
+    const nums = new Set((data || []).map(r => r.num));
+    const found = Object.keys(keyMap).map(Number), match = found.filter(n => nums.has(n));
+    $('#kr', view).innerHTML = `Найдено ответов: <b>${found.length}</b>, совпало с вопросами главы: <b>${match.length}</b> из ${nums.size}.<br><span class="muted">${match.slice(0, 40).map(n => n + '-' + keyMap[n]).join(', ')}${match.length > 40 ? '…' : ''}</span>`;
+    $('#ks', view).disabled = !match.length;
+  };
+  $('#ks', view).onclick = async () => {
+    const ch = +$('#kc', view).value;
+    try { const n = await saveAnswers(ch, keyMap); toast(`Сохранено ответов: ${n}`); $('#ks', view).disabled = true; }
+    catch (e) { toast(e.message); }
+  };
+
+  // --- ручные ответы ---
+  const drawManual = async () => {
+    const ch = +$('#mc', view).value, box = $('#ml', view);
+    if (!ch) { box.innerHTML = '<p class="muted">Глав пока нет.</p>'; return; }
+    box.innerHTML = loading();
+    const [{ data: qs }, { data: an }] = await Promise.all([
+      sb.from('questions').select('id,num,body,options').eq('chapter_id', ch).order('num'),
+      sb.from('answers').select('question_id,answer,questions!inner(chapter_id)').eq('questions.chapter_id', ch)]);
+    const amap = {}; (an || []).forEach(a => amap[a.question_id] = a.answer);
+    box.innerHTML = `<p class="small muted">С ответом: ${Object.keys(amap).length} из ${qs.length}. Нажми букву, чтобы поставить ответ.</p>` + qs.map(q => `<div class="ansrow"><div class="txt"><b>${q.num}.</b> ${esc(plain(q.body).slice(0, 160))}</div><div class="lets">${q.options.map(o => `<button data-q="${q.id}" data-l="${o.l}" class="${amap[q.id] === o.l ? 'on' : ''}" title="${esc(plain(o.h).slice(0, 80))}">${o.l}</button>`).join('')}</div></div>`).join('');
+    $$('.lets button', box).forEach(b => b.onclick = async () => {
+      const { error } = await sb.from('answers').upsert({ question_id: +b.dataset.q, answer: b.dataset.l });
+      if (error) return toast(error.message);
+      $$(`.lets button[data-q="${b.dataset.q}"]`, box).forEach(x => x.classList.toggle('on', x === b));
+    });
+  };
+  $('#mc', view).onchange = drawManual; drawManual();
+  $('#cdel', view).onclick = async () => {
+    const ch = +$('#mc', view).value; if (!ch) return;
+    if (!(await confirmBox(`Удалить главу ${ch} со всеми вопросами и результатами по ней?`, 'Удалить', true))) return;
+    const { error } = await sb.from('chapters').delete().eq('id', ch); if (error) return toast(error.message); toast('Удалено'); adminView();
+  };
+
+  // --- код приглашения ---
+  $('#invs', view).onclick = async () => {
+    const v = $('#inv', view).value.trim(); if (v.length < 4) return toast('Минимум 4 символа');
+    const { error } = await sb.from('app_settings').upsert({ key: 'invite_code', value: v }); toast(error ? error.message : 'Код сохранён');
+  };
+
+  // --- участники ---
+  const { data: users } = await sb.from('profiles').select('*').order('created_at');
+  $('#ul', view).innerHTML = `<div class="list">${(users || []).map(u => `<div class="li"><div class="grow"><b>${esc(u.display_name)}</b> <span class="small muted">@${esc(u.username)}</span></div>
+    ${u.id === me.id ? '<span class="small muted">это ты</span>' : `<button class="btn sm sec" data-adm="${u.id}">${u.is_admin ? 'Снять админа' : 'Сделать админом'}</button><button class="btn sm warn" data-del="${u.id}">Удалить</button>`}</div>`).join('')}</div>
+    <p class="small muted">Забыл пароль? Сбрось его в Supabase → Authentication → Users. Удаление убирает человека из рейтинга и закрывает доступ к сайту.</p>`;
+  $$('[data-adm]', view).forEach(b => b.onclick = async () => {
+    const u = users.find(x => x.id === b.dataset.adm);
+    const { error } = await sb.from('profiles').update({ is_admin: !u.is_admin }).eq('id', u.id); if (error) return toast(error.message); adminView();
+  });
+  $$('[data-del]', view).forEach(b => b.onclick = async () => {
+    const u = users.find(x => x.id === b.dataset.del);
+    if (!(await confirmBox(`Удалить ${u.display_name} и все его результаты?`, 'Удалить', true))) return;
+    const { error } = await sb.from('profiles').delete().eq('id', u.id); if (error) return toast(error.message); adminView();
+  });
+}
+
+async function saveChapter(num, title, questions) {
+  let r = await sb.from('chapters').upsert({ id: num, title }); if (r.error) throw r.error;
+  const rows = questions.map(q => ({ chapter_id: num, num: q.num, body: q.body, options: q.options, topic: q.topic }));
+  const saved = [];
+  for (let i = 0; i < rows.length; i += 50) {
+    const { data, error } = await sb.from('questions').upsert(rows.slice(i, i + 50), { onConflict: 'chapter_id,num' }).select('id,num');
+    if (error) throw error; saved.push(...data);
+  }
+  const keep = new Set(questions.map(q => q.num));
+  const { data: old } = await sb.from('questions').select('id,num').eq('chapter_id', num);
+  const stale = (old || []).filter(o => !keep.has(o.num)).map(o => o.id);
+  if (stale.length) { r = await sb.from('questions').delete().in('id', stale); if (r.error) throw r.error; }
+  const idByNum = new Map(saved.map(s => [s.num, s.id]));
+  const ans = questions.filter(q => q.answer && idByNum.has(q.num)).map(q => ({ question_id: idByNum.get(q.num), answer: q.answer }));
+  for (let i = 0; i < ans.length; i += 200) { r = await sb.from('answers').upsert(ans.slice(i, i + 200)); if (r.error) throw r.error; }
+}
+async function saveAnswers(ch, map) {
+  const { data, error } = await sb.from('questions').select('id,num,options').eq('chapter_id', ch);
+  if (error) throw error;
+  const rows = data.filter(q => map[q.num] && q.options.some(o => o.l === map[q.num])).map(q => ({ question_id: q.id, answer: map[q.num] }));
+  for (let i = 0; i < rows.length; i += 200) { const r = await sb.from('answers').upsert(rows.slice(i, i + 200)); if (r.error) throw r.error; }
+  return rows.length;
+}
+
+// ================== Маршруты и старт ==================
+function route() {
+  if (!me) return;
+  const h = location.hash.slice(1) || 'home';
+  if (h !== 'test') clearInterval(timerId);
+  if (h === 'test') return testView();
+  if (h !== 'home' && h !== 'test' && store.get(testKey()) && !route.warned) { route.warned = true; toast('У тебя есть незаконченный тест — он сохранён на вкладке «Главы».'); }
+  if (h === 'rating') return ratingView();
+  if (h === 'profile') return profileView();
+  if (h === 'admin') return adminView();
+  if (store.get(testKey())) {
+    return homeView().then(() => {
+      const v = $('#view'); if (!v) return;
+      v.insertAdjacentHTML('afterbegin', `<div class="card row" style="margin-bottom:16px;border-color:var(--acc)"><div class="grow"><b>Незаконченный тест</b><div class="small muted">${esc(store.get(testKey()).title)}</div></div><a class="btn" href="#test">Продолжить</a></div>`);
+    });
+  }
+  return homeView();
+}
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { me = null; return authView(); }
+  const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+  if (error || !data) { await sb.auth.signOut(); me = null; authView(); if (!error) setTimeout(() => { const er = $('#er'); if (er) er.textContent = 'Аккаунт удалён админом.'; }, 0); return; }
+  me = data;
+  route();
+}
+addEventListener('hashchange', route);
+sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { me = null; authView(); } });
+boot();
+}
+</script>
+</body>
+</html>
